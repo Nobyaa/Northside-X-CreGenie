@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthSide × CreGenie — 7-Day Creative Proof</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF8400',
+                            vista: '#8FA0D8',
+                            amande: '#F9DFC6',
+                            oxford: '#0B0829',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Utilities */
+        body {
+            background-color: #F9DFC6; /* Amande Base */
+            color: #0B0829; /* Oxford Blue Text */
+        }
+
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        
+        /* Fixed Flip Card Animation */
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .group:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Reveal Animation Classes */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F9DFC6; }
+        ::-webkit-scrollbar-thumb { background: #0B0829; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF8400; }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+    <!-- AUDIO ASSETS (Base64) -->
+    <script>
+        const CLICK_SOUND = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAAAAAA=="; 
+        const WHOOSH_SOUND = "data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgIA=";
+        
+        const audioClick = new Audio(CLICK_SOUND);
+        const audioWhoosh = new Audio(WHOOSH_SOUND);
+        audioWhoosh.volume = 0.2;
+        
+        let isMuted = true;
+
+        function playClick() {
+            if (!isMuted) {
+                audioClick.currentTime = 0;
+                audioClick.play().catch(() => {});
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            renderIcons(); 
+        }
+        
+        // Init DataLayer
+        window.dataLayer = window.dataLayer || [];
+    </script>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-40 bg-brand-amande/90 backdrop-blur-md border-b border-brand-oxford/10">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-brand-orange rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-brand-orange/20">
+                    N
+                </div>
+                <span class="font-bold text-lg tracking-tight text-brand-oxford">NorthSide <span class="opacity-60 font-normal">× CreGenie</span></span>
+            </div>
+            
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSound(this)" class="text-brand-oxford/60 hover:text-brand-orange transition-colors p-2 rounded-full hover:bg-white/20">
+                    <i data-lucide="volume-x" id="sound-icon"></i>
+                </button>
+                
+                <a href="https://wa.me/919529985797" target="_blank" class="hidden md:flex bg-brand-orange hover:bg-brand-oxford hover:text-white text-brand-oxford px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 items-center gap-2 shadow-lg shadow-brand-orange/20 hover:-translate-y-0.5">
+                    Let's Start 7 day pilot
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 px-4 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <!-- Abstract Background Blobs -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-vista rounded-full blur-[100px] -z-10 opacity-30"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-orange rounded-full blur-[120px] -z-10 opacity-20"></div>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left: Copy -->
+            <div class="space-y-8 z-10">
+                
+                <div class="reveal-element" style="transition-delay: 100ms;">
+                    <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-brand-oxford">
+                        We turn strategy into <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-vista">visible growth.</span>
+                    </h1>
+                </div>
+                
+                <div class="reveal-element" style="transition-delay: 200ms;">
+                    <p class="text-xl text-brand-oxford/70 max-w-lg leading-relaxed font-medium">
+                        A 7-day creative proof for NorthSide — audit, consumer psych, messaging & 1 high-impact campaign concept.
+                    </p>
+                </div>
+                
+                <div class="reveal-element" style="transition-delay: 300ms;">
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="https://wa.me/919529985797" target="_blank" onclick="playClick()" class="bg-brand-orange text-brand-oxford px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-oxford hover:text-white transition-all hover:-translate-y-1 flex items-center justify-center gap-3 shadow-xl shadow-brand-orange/20">
+                            Let's Start 7 day pilot
+                        </a>
+                        <button onclick="document.getElementById('case-study').scrollIntoView({behavior: 'smooth'}); playClick();" class="bg-white border border-brand-oxford/20 text-brand-oxford px-8 py-4 rounded-xl font-bold hover:bg-brand-amande hover:border-brand-orange transition-all">
+                            View Case Study
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Animated Device Mockup -->
+            <div class="reveal-element relative w-full max-w-[400px] h-[640px] hidden lg:flex items-center justify-center mx-auto" style="transition-delay: 400ms;">
+                 <div class="relative w-[320px] h-[640px] bg-brand-oxford border-[10px] border-brand-oxford/90 rounded-[3rem] shadow-2xl overflow-hidden z-20 ring-1 ring-brand-oxford/20">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-xl z-30"></div>
+                  
+                    <!-- Screen Content Carousel Container -->
+                    <div id="hero-carousel" class="h-full w-full bg-white relative">
+                        <!-- Content dynamically injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Parallax Elements -->
+                <div class="absolute top-32 -right-8 bg-white p-4 rounded-xl shadow-xl border border-brand-amande animate-bounce" style="animation-duration: 4s;">
+                    <div class="text-brand-orange font-bold text-2xl">+24% CTR</div>
+                    <div class="text-xs text-brand-oxford/50 font-bold uppercase tracking-wider">Projected Uplift</div>
+                </div>
+                
+                 <div class="absolute bottom-40 -left-12 bg-white p-4 rounded-xl shadow-xl border border-brand-amande animate-bounce" style="animation-duration: 5s;">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-brand-vista border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-brand-orange border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-brand-amande border-2 border-white"></div>
+                    </div>
+                    <div class="text-xs text-brand-oxford/50 font-bold uppercase tracking-wider mt-2">Competitors Analyzed</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section id="case-study" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-16 items-start">
+            <div class="reveal-element">
+                <h2 class="text-3xl font-bold mb-8 text-brand-oxford">The Problem with Strategy.</h2>
+                <ul class="space-y-8">
+                    <li class="flex items-start gap-4 text-brand-oxford/80 bg-white p-6 rounded-xl shadow-sm border border-brand-oxford/5 hover:shadow-md transition-shadow">
+                        <div class="mt-1 text-brand-orange min-w-[24px]"><i data-lucide="file-text" class="w-6 h-6"></i></div>
+                        <div>
+                            <span class="text-lg font-bold block mb-1">The "Google Drive" Graveyard</span>
+                            <span class="text-base leading-relaxed">You receive 100-slide strategy decks that look smart but sit gathering dust, never driving actual views or engagement.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 text-brand-oxford/80 bg-white p-6 rounded-xl shadow-sm border border-brand-oxford/5 hover:shadow-md transition-shadow">
+                        <div class="mt-1 text-brand-orange min-w-[24px]"><i data-lucide="users" class="w-6 h-6"></i></div>
+                        <div>
+                            <span class="text-lg font-bold block mb-1">Founders Need Proof, Not Promises</span>
+                            <span class="text-base leading-relaxed">It's impossible to pitch a vision to investors or partners without tangible, high-fidelity creative assets that show exactly how the brand looks and feels.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4 text-brand-oxford/80 bg-white p-6 rounded-xl shadow-sm border border-brand-oxford/5 hover:shadow-md transition-shadow">
+                        <div class="mt-1 text-brand-orange min-w-[24px]"><i data-lucide="zap" class="w-6 h-6"></i></div>
+                        <div>
+                            <span class="text-lg font-bold block mb-1">Speed is Survival</span>
+                            <span class="text-base leading-relaxed">Marketing teams are stuck waiting weeks for creative that might not even convert. You need validatable assets yesterday.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="reveal-element" style="transition-delay: 200ms;">
+                <div class="bg-brand-oxford text-white p-10 rounded-3xl relative overflow-hidden group hover:shadow-2xl transition-all duration-500 h-full flex flex-col justify-center">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="sparkles" class="w-40 h-40"></i>
+                    </div>
+                    <h3 class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-3">Our Promise</h3>
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-8 leading-tight">
+                        From insight → to <br/>thumb-stopping creative <br/>in 7 days.
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-3 text-sm text-brand-vista font-medium">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-brand-orange"></i>
+                        <span>Audit</span>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span>Psych</span>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span>Messaging</span>
+                        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        <span class="text-brand-oxford font-bold bg-brand-orange px-3 py-1.5 rounded shadow-lg">1 Campaign</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERABLES GRID -->
+    <section class="py-24 bg-white/60 border-y border-brand-oxford/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="reveal-element text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-brand-oxford">What you get in 7 days.</h2>
+                <p class="text-brand-oxford/60 text-lg">Hover cards to reveal details.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="deliverables-grid">
+                <!-- Deliverables Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMPAIGN CONCEPTS -->
+    <section class="py-24 max-w-7xl mx-auto px-4">
+        <div class="reveal-element mb-12">
+            <h2 class="text-4xl font-bold text-brand-oxford mb-4">NorthSide Campaign Concepts</h2>
+            <p class="text-xl text-brand-oxford/60 max-w-2xl">
+                Example strategic routes we might explore for your 7-day pilot.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch" id="campaigns-grid">
+            <!-- Campaign Cards Injected via JS -->
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="py-24 bg-brand-oxford text-white overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="reveal-element">
+                <h2 class="text-3xl font-bold mb-16 text-center">The 7-Day Sprint</h2>
+            </div>
+            
+            <!-- Desktop Timeline Nav -->
+            <div class="hidden md:flex justify-between items-center relative mb-12" id="timeline-nav">
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-white/10 -z-10 rounded-full"></div>
+                <!-- Nav items injected via JS -->
+            </div>
+
+            <!-- Content Card -->
+            <div class="reveal-element bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 max-w-3xl mx-auto text-center" id="timeline-content">
+                <!-- Content injected via JS -->
+            </div>
+
+            <!-- Mobile Controls -->
+            <div class="flex justify-between mt-8 md:hidden">
+                <button onclick="changeTimeline(-1)" class="text-white/60 hover:text-white">Previous</button>
+                <button onclick="changeTimeline(1)" class="text-brand-orange hover:text-white">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS & FOUNDER NOTE -->
+    <section class="py-24 max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 gap-6" id="metrics-grid">
+                <!-- Metrics injected via JS -->
+            </div>
+
+            <!-- Founder Note -->
+            <div class="reveal-element bg-white p-10 rounded-3xl border border-brand-oxford/10 shadow-xl" style="transition-delay: 200ms;">
+                <div class="flex items-start justify-between mb-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2 text-brand-oxford">Founder Snapshot</h3>
+                        <div class="flex items-center gap-2 text-xs font-bold text-brand-oxford/60 bg-brand-amande px-3 py-1 rounded-full w-fit">
+                            <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div> CONFIDENTIAL
+                        </div>
+                    </div>
+                    <i data-lucide="file-text" class="text-brand-orange w-8 h-8"></i>
+                </div>
+                
+                <div class="space-y-6 mb-8">
+                    <div class="pl-4 border-l-4 border-brand-orange">
+                        <h4 class="font-bold text-sm text-brand-oxford mb-1">Risk Mitigation</h4>
+                        <p class="text-sm text-brand-oxford/70">Fixed fee pilot, no long-term retainer until proven.</p>
+                    </div>
+                    <div class="pl-4 border-l-4 border-brand-vista">
+                        <h4 class="font-bold text-sm text-brand-oxford mb-1">Expected Outcome</h4>
+                        <p class="text-sm text-brand-oxford/70">1 validated creative direction + ready-to-scale assets.</p>
+                    </div>
+                </div>
+
+                <!-- REPAY PROMISE BADGE (INSERT in Founder Snapshot card, above Download button) -->
+                <div id="repay-promise" role="note" aria-live="polite" class="mb-6 p-4 rounded-lg border border-[#F5E2BF] bg-[#FFF7EA] text-[#0B0829]">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <div class="text-xs font-extrabold uppercase tracking-wider">Love it or it's free</div>
+                      <div class="text-sm mt-1">If you don’t like the campaign deliverable, you don’t pay — no fine print.</div>
+                      <div class="text-xs text-[#6B6B6B] mt-1">Applies to the 7-Day Pilot deliverable only.</div>
+                    </div>
+                    <button id="repay-more" class="ml-auto text-sm font-bold px-3 py-2 rounded bg-[#0B0829] text-white hover:opacity-95" aria-haspopup="dialog" aria-controls="repay-modal">
+                      Learn more
+                    </button>
+                  </div>
+                </div>
+
+                <a href="https://drive.google.com/file/d/1NCbjW4UxMIi2ebB8GBpoG3SreZJOynVe/view?usp=sharing" target="_blank" onclick="playClick()" class="w-full bg-brand-oxford text-white py-4 rounded-xl font-bold hover:bg-brand-oxford/90 transition-colors flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="download" class="w-5 h-5"></i> Download Snapshot (PDF)
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-24 pb-12 bg-white border-t border-brand-oxford/10">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="reveal-element">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8 text-brand-oxford">Ready to see visible growth?</h2>
+                <p class="text-brand-oxford/60 mb-12 text-lg">Start the pilot today and get your super campaign in 7 days.</p>
+                
+                <a href="https://wa.me/919529985797" target="_blank" onclick="playClick()" class="inline-flex items-center gap-3 bg-brand-orange text-brand-oxford px-10 py-5 rounded-full font-bold text-xl hover:bg-brand-oxford hover:text-white hover:scale-105 transition-all shadow-2xl shadow-brand-orange/30 mb-8">
+                     Let's Start 7 day pilot
+                </a>
+                
+                <!-- Footer Callout -->
+                <p class="text-sm text-brand-oxford/70 font-medium mb-16 flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-orange"></i>
+                    Love it or it's free — 7-Day Pilot Guarantee.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-8 text-sm text-brand-oxford/40 border-t border-brand-oxford/5 pt-8 font-medium">
+                <button onclick="downloadPPT()" class="hover:text-brand-oxford transition-colors flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Export Deck (PPT)
+                </button>
+                <button class="hover:text-brand-oxford transition-colors flex items-center gap-2">
+                    <i data-lucide="share-2" class="w-4 h-4"></i> Share Page
+                </button>
+                <span>&copy; 2025 NorthSide x CreGenie</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur border-t border-brand-oxford/10 md:hidden z-30">
+        <a href="https://wa.me/919529985797" target="_blank" onclick="playClick()" class="flex items-center justify-center gap-2 w-full bg-brand-orange text-brand-oxford font-bold py-3.5 rounded-xl shadow-lg">
+             Let's Start 7 day pilot
+        </a>
+    </div>
+
+    <!-- Modal (Repay Promise) -->
+    <div id="repay-modal" role="dialog" aria-modal="true" aria-labelledby="repay-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-all duration-300">
+      <div class="bg-white rounded-xl max-w-lg w-full p-8 text-[#0B0829] shadow-2xl transform scale-100 transition-transform">
+        <h3 id="repay-title" class="text-xl font-bold mb-4 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-6 h-6 text-brand-orange"></i>
+            Our Repay Promise
+        </h3>
+        <p id="repay-desc" class="text-base leading-relaxed mb-8 text-brand-oxford/80">If the campaign we deliver at the end of the 7-Day Pilot doesn't meet the mutually-agreed success criteria, you pay nothing for that deliverable. This promise covers the creative deliverable produced within the 7-Day scope only.</p>
+        <div class="flex justify-end gap-3">
+          <button id="repay-close" class="px-6 py-2 rounded-lg border border-brand-oxford/20 font-bold hover:bg-brand-oxford/5 transition-colors">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script>
+        // --- DATA ---
+        // Updated deliverables to reflect "1 Campaign" focus + Asset breakdown
+        const DELIVERABLES = [
+            { id: 1, icon: 'search', title: "Creative Audit", desc: "Deep dive into current assets.", metric: "10+ Competitors analyzed", back: "We identify exactly where you're losing attention against top 10 competitors." },
+            { id: 2, icon: 'brain', title: "Consumer Psych", desc: "Why they buy (or don't).", metric: "3 Core triggers identified", back: "Mapping your customer's emotional triggers to specific visual cues." },
+            { id: 3, icon: 'message-square', title: "Messaging Framework", desc: "The words that convert.", metric: "5-part Message House", back: "Headlines, subheads, and CTAs tested for clarity and click-through." },
+            { id: 4, icon: 'film', title: "The Campaign Concept", desc: "Your winning creative bet.", metric: "1 High-Impact Route", back: "A fully fleshed out, conversion-focused campaign direction ready for production." },
+            { id: 5, icon: 'image', title: "Visual Assets", desc: "Ready to launch files.", metric: "Static + Motion", back: "High-fidelity mockups, storyboards, and ad creatives formatted for social." },
+            { id: 6, icon: 'rocket', title: "Launch Plan", desc: "Go-to-market strategy.", metric: "Day 1-30 Roadmap", back: "A step-by-step guide on how to deploy these assets for maximum ROAS." }
+        ];
+
+        const CAMPAIGNS = [
+            {
+                title: "Route 1 — The Psycho-Marketing Advantage",
+                usp: "Turning deep consumer psychology into NorthSide’s unfair advantage.",
+                dayPlan: ["Behaviour Mapping", "Psychology Insight Pack", "Script Drafts", "Motion + Static Concepts", "Messaging Rewrite", "Campaign Integration", "Launch Playbook"],
+                impact: "Positions NorthSide as India’s most psychologically advanced brand accelerator. Drives high-intent inbound interest from founders.",
+                scripts: { s30: "The Bias Breakdown Film: Narrator walks through a competitor ad...", s15: "Wrong Creative vs Right Creative: Split screen." },
+                creatives: ["Insight → Creative transformations", "Bias-based hooks", "Thumb-stopper reels"],
+                notes: "Low-cost production. Behavior-led storytelling."
+            },
+            {
+                title: "Route 2 — The Brand-Building Machine",
+                usp: "A documentary-style 7-day reveal of how brands are engineered at NorthSide.",
+                dayPlan: ["BTS Discovery", "System Mapping", "Scriptwriting", "Shoot Plan", "Visual Assembly", "Social Rollout", "Flagship Film"],
+                impact: "Makes NorthSide’s CXO-level process visible. Builds massive founder trust and showcases premium capability.",
+                scripts: { s30: "This is how brands are built: Fast cuts of whiteboards...", s15: "From 0 to Scale: Time-lapse." },
+                creatives: ["Cinema-style BTS", "Process scenes", "Founder POV", "Strategy → Creative → Launch cuts"],
+                notes: "Low-lift docu-style storytelling. High emotional payoff."
+            }
+        ];
+
+        const TIMELINE = [
+            { day: 1, title: "Audit & Intake", desc: "Access to accounts, brand download, competitor scan." },
+            { day: 2, title: "Psych Profiling", desc: "Customer interviews, review mining, trigger mapping." },
+            { day: 3, title: "Messaging Lab", desc: "Drafting hook variations and core value propositions." },
+            { day: 4, title: "Concepting", desc: "Internal studio sprint. Selection of the Single Best Route." },
+            { day: 5, title: "Production", desc: "Lo-fi storyboards, copywriting, asset compilation." },
+            { day: 6, title: "Refinement", desc: "Internal critique and polish. Mockup generation." },
+            { day: 7, title: "Delivery & Pitch", desc: "Live presentation of strategy + The Campaign Creative." }
+        ];
+
+        const METRICS = [
+            { label: "Est. Uplift", value: "+24%", sub: "in CTR vs Baseline" },
+            { label: "Speed", value: "7 Days", sub: "Brief to Assets" },
+            { label: "Output", value: "1 Kit", sub: "Ready-to-test Ad Set" },
+            { label: "Readiness", value: "100%", sub: "Go-to-market Score" }
+        ];
+
+        // --- RENDER FUNCTIONS ---
+        
+        function renderDeliverables() {
+            const container = document.getElementById('deliverables-grid');
+            container.innerHTML = DELIVERABLES.map(item => `
+                <div class="group perspective-1000 h-64 w-full cursor-pointer" onclick="playClick()">
+                    <div class="flip-card-inner">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-white border border-brand-oxford/10 shadow-lg hover:shadow-xl rounded-xl p-6 flex flex-col justify-between transition-all group-hover:border-brand-orange">
+                            <div>
+                                <div class="text-brand-orange mb-4 p-3 bg-brand-amande rounded-lg w-fit">
+                                    <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-brand-oxford mb-2">${item.title}</h3>
+                                <p class="text-brand-oxford/60 text-sm">${item.desc}</p>
+                            </div>
+                            <div class="flex items-center text-xs text-brand-oxford/50 font-mono">
+                                <span class="bg-brand-amande px-2 py-1 rounded border border-brand-oxford/5">${item.metric}</span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-brand-orange rounded-xl p-6 flex flex-col justify-center items-center text-center shadow-xl">
+                            <h3 class="text-brand-oxford font-bold text-lg mb-2">${item.title}</h3>
+                            <p class="text-brand-oxford text-sm font-medium leading-relaxed">${item.back}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCampaigns() {
+            const container = document.getElementById('campaigns-grid');
+            container.innerHTML = CAMPAIGNS.map((c, idx) => `
+                <div class="reveal-element bg-white rounded-2xl p-8 shadow-xl border border-brand-oxford/5 hover:border-brand-orange transition-all duration-300 group h-full flex flex-col" style="transition-delay: ${idx * 200}ms;">
+                    <div class="mb-6">
+                        <div class="text-xs font-bold tracking-widest text-brand-orange uppercase mb-2">Campaign Route 0${idx + 1}</div>
+                        <h3 class="text-2xl font-bold text-brand-oxford mb-3 leading-tight">${c.title}</h3>
+                        <p class="text-brand-oxford/70 font-medium italic border-l-4 border-brand-orange pl-4 py-1">${c.usp}</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 mb-8 flex-grow">
+                        <div>
+                            <h4 class="font-bold text-brand-oxford mb-3 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-brand-orange"></i> 7-Day Plan</h4>
+                            <ul class="space-y-2">
+                                ${c.dayPlan.map((step, i) => `
+                                    <li class="text-sm text-brand-oxford/60 flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-brand-amande text-xs flex items-center justify-center font-bold text-brand-oxford mt-0.5">${i + 1}</span>
+                                        ${step}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-bold text-brand-oxford mb-3 flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-brand-orange"></i> Impact</h4>
+                                <p class="text-sm text-brand-oxford/70 leading-relaxed bg-brand-amande/30 p-3 rounded-lg border border-brand-amande">
+                                    ${c.impact}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="mt-auto pt-6 border-t border-brand-oxford/5">
+                        <div class="bg-brand-amande/30 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-3 text-xs font-bold text-brand-oxford/50 uppercase">
+                                <i data-lucide="video" class="w-3 h-3"></i> Script Concepts
+                            </div>
+                            <div class="space-y-3">
+                                <div><span class="text-xs font-bold text-brand-oxford bg-white px-2 py-0.5 rounded mr-2">30s</span><span class="text-sm text-brand-oxford/80">"${c.scripts.s30}"</span></div>
+                                <div><span class="text-xs font-bold text-brand-oxford bg-white px-2 py-0.5 rounded mr-2">15s</span><span class="text-sm text-brand-oxford/80">"${c.scripts.s15}"</span></div>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMetrics() {
+             const container = document.getElementById('metrics-grid');
+             container.innerHTML = METRICS.map((m, i) => `
+                <div class="reveal-element bg-white p-8 rounded-2xl shadow-lg border border-brand-oxford/10 hover:-translate-y-1 transition-transform duration-300" style="transition-delay: ${i * 50}ms;">
+                    <div class="text-4xl font-extrabold text-brand-oxford mb-2">${m.value}</div>
+                    <div class="text-brand-orange font-bold text-sm uppercase tracking-wide mb-1">${m.label}</div>
+                    <div class="text-brand-oxford/50 text-xs">${m.sub}</div>
+                </div>
+             `).join('');
+        }
+
+        // --- LOGIC ---
+        
+        let activeTimeline = 0;
+        function renderTimeline() {
+            // Nav
+            const nav = document.getElementById('timeline-nav');
+            nav.innerHTML = TIMELINE.map((step, i) => `
+                <div class="relative group">
+                    <button onclick="changeTimeline(${i - activeTimeline}); playClick()" class="w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-300 border-4 z-10 ${activeTimeline === i ? 'bg-brand-orange border-brand-orange text-white scale-110 shadow-[0_0_20px_#FF8400]' : 'bg-brand-oxford border-brand-oxford/80 text-white/40 hover:border-white/50'}">
+                        ${step.day}
+                    </button>
+                </div>
+            `).join('');
+
+            // Content
+            const content = document.getElementById('timeline-content');
+            content.innerHTML = `
+                <div class="inline-block bg-brand-orange text-brand-oxford px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-6 shadow-lg shadow-brand-orange/20">
+                  Day ${TIMELINE[activeTimeline].day}
+                </div>
+                <h3 class="text-3xl font-bold mb-4">${TIMELINE[activeTimeline].title}</h3>
+                <p class="text-white/80 text-lg leading-relaxed">${TIMELINE[activeTimeline].desc}</p>
+            `;
+        }
+
+        function changeTimeline(delta) {
+            const next = activeTimeline + delta;
+            if (next >= 0 && next < TIMELINE.length) {
+                activeTimeline = next;
+                renderTimeline();
+            }
+        }
+
+        // --- HERO CAROUSEL ---
+        let heroSlide = 0;
+        const slides = [
+            ` <div class="h-full w-full flex flex-col animate-fade-in relative bg-white">
+                <div class="h-1/2 bg-gray-100 flex items-center justify-center border-b border-gray-100 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover opacity-80" alt="Mock">
+                    <div class="absolute bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm">
+                        <span class="text-xs font-bold text-brand-orange">CAMPAIGN 01</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="p-4 bg-brand-amande/50 rounded-xl border border-brand-amande">
+                        <div class="text-brand-oxford font-bold text-sm mb-1">The Growth Bet</div>
+                        <div class="text-brand-oxford/60 text-xs">Trend-aligned execution</div>
+                    </div>
+                </div>
+             </div>`,
+            `<div class="h-full w-full bg-white p-6 flex flex-col justify-center animate-fade-in">
+                  <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="x" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-oxford">Competitor A</h3>
+                    <p class="text-xs text-brand-oxford/50">Generic Messaging</p>
+                  </div>
+                  <div class="h-px w-full bg-brand-amande my-2"></div>
+                  <div class="text-center mt-6">
+                    <div class="w-16 h-16 bg-brand-amande text-brand-orange rounded-full flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="check-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-oxford">NorthSide</h3>
+                    <p class="text-xs text-brand-oxford/50">Psych-Led Hooks</p>
+                  </div>
+            </div>`,
+            `<div class="h-full w-full bg-brand-orange text-brand-oxford flex flex-col items-center justify-center p-8 text-center animate-fade-in relative overflow-hidden">
+                  <h2 class="text-4xl font-black mb-4 uppercase leading-none">Stop<br/>Scrolling.</h2>
+                  <p class="font-medium opacity-90">The messaging framework that wins.</p>
+            </div>`
+        ];
+
+        function rotateHero() {
+            heroSlide = (heroSlide + 1) % 3;
+            document.getElementById('hero-carousel').innerHTML = slides[heroSlide];
+            lucide.createIcons();
+        }
+
+        // --- UTILS ---
+        function toggleSound(btn) {
+            toggleMute();
+            renderIcons();
+        }
+        
+        function renderIcons() {
+            document.getElementById('sound-icon').setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
+            lucide.createIcons();
+        }
+        
+        function downloadPPT() {
+            playClick();
+            // Simulate PPT generation
+            const content = `
+NORTHSIDE x CREGENIE: 7-DAY PILOT
+---------------------------------
+Slide 1: We turn strategy into visible growth.
+Slide 2: The Problem: Insight rich, creative poor.
+Slide 3: The 7-Day Plan (Audit -> Psych -> Messaging -> 1 Winning Concept)
+Slide 4: Concept Route A: Psycho-Marketing
+Slide 5: Concept Route B: Brand-Building
+Slide 6: Visual Assets & Deliverables
+Slide 7: Founder Snapshot & Terms
+
+(This is a simulated export file.)
+            `;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'NorthSide_CreGenie_Pilot_Deck.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // --- MODAL LOGIC & ANALYTICS ---
+        function initRepayPromise() {
+            const modal = document.getElementById('repay-modal');
+            const openBtn = document.getElementById('repay-more');
+            const closeBtn = document.getElementById('repay-close');
+            const badge = document.getElementById('repay-promise');
+
+            if (openBtn && modal && closeBtn) {
+                openBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    playClick();
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    modal.setAttribute('aria-hidden', 'false');
+                    window.dataLayer.push({ event: 'repay_promise_click' });
+                });
+
+                closeBtn.addEventListener('click', () => {
+                    playClick();
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    modal.setAttribute('aria-hidden', 'true');
+                });
+                
+                // Close on outside click
+                modal.addEventListener('click', (e) => {
+                    if(e.target === modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        modal.setAttribute('aria-hidden', 'true');
+                    }
+                });
+            }
+
+            // Analytics: View Event
+            if (badge && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            window.dataLayer.push({ event: 'repay_promise_view' });
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                observer.observe(badge);
+            }
+        }
+
+        // --- INIT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDeliverables();
+            renderCampaigns();
+            renderMetrics();
+            renderTimeline();
+            initRepayPromise(); // New Repay Promise init
+            
+            // Init Hero
+            document.getElementById('hero-carousel').innerHTML = slides[0];
+            setInterval(rotateHero, 4000);
+
+            // Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
+
+            // Icons
+            renderIcons();
+        });
+
+    </script>
+</body>
+</html>
